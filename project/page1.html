@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>หน้าที่ 2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  font-family: 'Kanit', sans-serif;
+
+  /* 🏥 โทนโรงพยาบาล */
+  background: linear-gradient(135deg, #e6f4ff, #f5fbff);
+}
+
+/* หัวข้อ */
+h1 {
+  margin-bottom: 25px;
+  color: #0f4c75;
+  font-size: 28px;
+}
+
+/* กล่องเมนู */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 280px;
+}
+
+/* ปุ่มหลัก */
+.menu a button {
+  width: 100%;
+  padding: 15px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  border: 1px solid #cfe8ff;
+  border-radius: 14px;
+
+  background: #ffffff;
+  color: #0f4c75;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+/* hover */
+.menu a button:hover {
+  background: #0f4c75;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ปุ่มย้อนกลับ */
+.back-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  padding: 12px 18px;
+  font-size: 15px;
+
+  border: none;
+  border-radius: 50px;
+
+  background: #2a9d8f; /* 🟢 สีเขียวโรงพยาบาล */
+  color: white;
+
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+
+  transition: 0.2s;
+}
+
+.back-btn:hover {
+  background: #21867a;
+  transform: scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>กรุณาเลือกหมวดหมู่</h1>
+
+<div class="menu">
+  <a href="page2.html"><button> History</button></a>
+  <a href="page3.html"><button>Treatment</button></a>
+  <a href="page4.html"><button>Admission</button></a>
+  <a href="page5.html"><button>Refer</button></a>
+  <a href="page6.html"><button>Discharge</button></a>
+</div>
+
+
+</script>
+
+</body>
+</html>
+<button class="back-btn"
+onclick="window.location.href='index.html'">
+กลับหน้าหลัก
+</button>
+
+
+</body>
+</html>

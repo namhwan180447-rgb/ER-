@@ -1,0 +1,318 @@
+
+<script>
+let voices = [];
+
+function loadVoices() {
+    voices = speechSynthesis.getVoices();
+}
+
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function speakChinese(text) {
+    speechSynthesis.cancel();
+
+    const msg = new SpeechSynthesisUtterance(text);
+
+    const zhVoice = voices.find(v =>
+        v.lang.includes("zh")
+    );
+
+    if (zhVoice) {
+        msg.voice = zhVoice;
+    }
+
+    msg.lang = "zh-CN";
+    msg.rate = 0.9;
+
+    speechSynthesis.speak(msg);
+}
+
+function speakThai(text) {
+    speechSynthesis.cancel();
+
+    const msg = new SpeechSynthesisUtterance(text);
+
+    const thVoice = voices.find(v =>
+        v.lang.includes("th")
+    );
+
+    if (thVoice) {
+        msg.voice = thVoice;
+    }
+
+    msg.lang = "th-TH";
+    msg.rate = 1;
+
+    speechSynthesis.speak(msg);
+}
+</script><!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏥 ER Translator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg,#eaf7ff,#f8fdff);
+    min-height:100vh;
+    padding:30px 15px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+.header{
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,119,182,.12);
+    margin-bottom:25px;
+}
+
+.logo{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+h1{
+    color:#0077b6;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:20px;
+}
+
+.ask-btn{
+    width:100%;
+    max-width:450px;
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#00b4d8,#0077b6);
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.ask-btn:hover{
+    transform:translateY(-2px);
+}
+
+.card{
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(0,119,182,.12);
+}
+
+.section-title{
+    text-align:center;
+    color:#0077b6;
+    margin-bottom:20px;
+    font-size:22px;
+}
+
+.box{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+}
+
+.qbtn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:#f5fbff;
+    border:2px solid #d6eef8;
+    cursor:pointer;
+    font-size:18px;
+    text-align:left;
+    transition:.25s;
+}
+
+.qbtn:hover{
+    background:#caf0f8;
+    transform:translateX(3px);
+}
+
+.cn{
+    font-weight:bold;
+    color:#0077b6;
+    display:block;
+    font-size:19px;
+}
+
+.th{
+    color:#444;
+    font-size:15px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#888;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>ER Translator</h1>
+        <div class="subtitle">
+            Emergency Room Communication Assistant
+        </div>
+
+        <button class="ask-btn"
+        onclick="speakChinese('您哪里不舒服')">
+            🔊 คุณไม่สบายตรงไหนคะ
+        </button>
+    </div>
+
+    <div class="card">
+
+        <div class="section-title">
+            กรุณาเลือกอาการของผู้ป่วย
+        </div>
+
+        <div class="box">
+
+            <button class="qbtn" onclick="speakThai('ไข้')">
+                <span class="cn">发烧</span>
+                <span class="th">ไข้</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('ไอ')">
+                <span class="cn">咳嗽</span>
+                <span class="th">ไอ</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('เจ็บคอ')">
+                <span class="cn">喉咙痛</span>
+                <span class="th">เจ็บคอ</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('หายใจเหนื่อย')">
+                <span class="cn">呼吸困难</span>
+                <span class="th">หายใจเหนื่อย</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('เจ็บหน้าอก')">
+                <span class="cn">胸痛</span>
+                <span class="th">เจ็บหน้าอก</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('ปวดท้อง')">
+                <span class="cn">腹痛</span>
+                <span class="th">ปวดท้อง</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('คลื่นไส้หรืออาเจียน')">
+                <span class="cn">恶心 / 呕吐</span>
+                <span class="th">คลื่นไส้ / อาเจียน</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('ท้องเสีย')">
+                <span class="cn">腹泻</span>
+                <span class="th">ท้องเสีย</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('เวียนศีรษะ')">
+                <span class="cn">头晕</span>
+                <span class="th">เวียนศีรษะ</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('ปวดศีรษะ')">
+                <span class="cn">头痛</span>
+                <span class="th">ปวดศีรษะ</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('หมดสติหรือเป็นลม')">
+                <span class="cn">晕倒</span>
+                <span class="th">หมดสติ / เป็นลม</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('แขนขาอ่อนแรง')">
+                <span class="cn">无力</span>
+                <span class="th">แขนขาอ่อนแรง</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('อุบัติเหตุหรือบาดเจ็บ')">
+                <span class="cn">外伤</span>
+                <span class="th">อุบัติเหตุ / บาดเจ็บ</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('เลือดออก')">
+                <span class="cn">出血</span>
+                <span class="th">เลือดออก</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('แพ้ยาหรือแพ้อาหาร')">
+                <span class="cn">过敏</span>
+                <span class="th">แพ้ยา / แพ้อาหาร</span>
+            </button>
+
+            <button class="qbtn" onclick="speakThai('อื่นๆ')">
+                <span class="cn">其他</span>
+                <span class="th">อื่น ๆ</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        ER Translator • Chinese - Thai
+    </div>
+
+</div>
+
+<script>
+function speakThai(text){
+    speechSynthesis.cancel();
+
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "th-TH";
+    msg.rate = 1;
+
+    speechSynthesis.speak(msg);
+}
+
+function speakChinese(text){
+    speechSynthesis.cancel();
+
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "zh-CN";
+    msg.rate = 0.9;
+
+    speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>
+<button class="back-btn"
+onclick="window.location.href='index.html'">
+🏠 กลับหน้าหลัก
+</button>
+
